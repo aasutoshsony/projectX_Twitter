@@ -1,0 +1,65 @@
+<!-- web/templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tweet Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    .form-row { margin-bottom: 8px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    td, th { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    .text { max-width: 520px; white-space: pre-wrap; word-wrap: break-word; }
+    .chips { margin-top: 8px; }
+    .chip { display:inline-block; padding:4px 8px; margin:2px; background:#eee; border-radius:12px;}
+  </style>
+</head>
+<body>
+  <h1>Search Stored Tweets</h1>
+  <form method="POST">
+    <div class="form-row">
+      <input name="q" placeholder="Text contains" value="{{ filters.get('q','') }}">
+      <input name="hashtag" placeholder="Hashtag (without #)" value="{{ filters.get('hashtag','') }}">
+      <input name="username" placeholder="Username" value="{{ filters.get('username','') }}">
+    </div>
+    <div class="form-row">
+      <label>Start</label>
+      <input type="datetime-local" name="start_date" value="{{ filters.get('start','') }}">
+      <label>End</label>
+      <input type="datetime-local" name="end_date" value="{{ filters.get('end','') }}">
+      <input name="lang" placeholder="lang (e.g., en)" value="{{ filters.get('lang','') }}">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+
+  {% if filters %}
+    <div class="chips">
+      {% for k,v in filters.items() if v %}
+        <span class="chip">{{ k }}: {{ v }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if results %}
+    <h2>Results ({{ results|length }})</h2>
+    <table>
+      <thead>
+        <tr><th>Created</th><th>User</th><th>Tweet</th><th>Hashtags</th><th>Likes</th><th>RTs</th><th>Lang</th></tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>{{ r[1] }}</td>
+          <td>{{ r[2] }}</td>
+          <td class="text">{{ r[3] }}</td>
+          <td>{{ r[4] }}</td>
+          <td>{{ r[5] }}</td>
+          <td>{{ r[6] }}</td>
+          <td>{{ r[7] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</body>
+</html>

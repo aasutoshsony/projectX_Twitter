@@ -1,0 +1,1 @@
+python ingest/fetch_and_load.py --from-file ingest/sample_payload.json --query "mock"
